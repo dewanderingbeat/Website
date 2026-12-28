@@ -1,1 +1,183 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090d14">
+<title>DewanderingBeat | Homelab & Projects</title>
+<meta name="description" content="Welcome to DewanderingBeat. A personal homelab, self-hosting and technology project portfolio.">
+<style>
+:root {
+  --bg:#090d14;
+  --panel:#111a27;
+  --border:#243247;
+  --green:#55e6a5;
+  --blue:#62aaff;
+  --muted:#91a1b5;
+  --white:#edf4fc;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--bg);color:var(--white);
+  font-family:Inter,system-ui,-apple-system,sans-serif;
+}
+header{
+  padding:22px 7%;display:flex;justify-content:space-between;
+  align-items:center;border-bottom:1px solid var(--border);
+}
+.logo{font-size:21px;font-weight:800;letter-spacing:-1px}
+.logo span{color:var(--green)}
+nav{display:flex;gap:24px}
+nav a{color:var(--muted);text-decoration:none;font-size:14px}
+nav a:hover{color:var(--green)}
+.hero{
+  padding:110px 7% 100px;
+  background:radial-gradient(ellipse at 75% 35%,#17344a 0%,transparent 48%);
+}
+.eyebrow{color:var(--green);font-size:12px;letter-spacing:3px;font-weight:700}
+h1{font-size:clamp(42px,7vw,82px);line-height:1.05;letter-spacing:-4px;margin:22px 0}
+h1 span{color:var(--green)}
+.hero p{color:var(--muted);font-size:18px;max-width:590px;line-height:1.8}
+.button{
+ display:inline-block;margin-top:20px;padding:13px 22px;
+ background:var(--green);color:#07120e;border-radius:7px;
+ font-weight:750;text-decoration:none;
+}
+section{padding:65px 7%}
+.section-title{font-size:30px;letter-spacing:-1px;margin-bottom:10px}
+.subtitle{color:var(--muted);margin-bottom:32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{
+ background:var(--panel);border:1px solid var(--border);
+ padding:25px;border-radius:12px;transition:.2s;
+}
+.card:hover{border-color:var(--green);transform:translateY(-3px)}
+.card .icon{font-size:27px}
+.card h3{margin:17px 0 9px}
+.card p{color:var(--muted);font-size:14px;line-height:1.7}
+.tag{color:var(--green);font-size:11px;letter-spacing:1px;font-weight:700}
+.hardware{border-left:3px solid var(--green)}
+footer{
+ padding:30px 7%;border-top:1px solid var(--border);
+ color:var(--muted);font-size:13px;display:flex;
+ justify-content:space-between;gap:15px;flex-wrap:wrap;
+}
+@media(max-width:600px){
+ header{padding:18px 5%}
+ nav{gap:12px}
+ nav a{font-size:12px}
+ .hero{padding:80px 6%}
+ section{padding:50px 6%}
+ h1{letter-spacing:-2px}
+}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">DEWANDERING<span>BEAT</span></div>
+ <nav>
+  <a href="#projects">Projects</a>
+  <a href="#hardware">Hardware</a>
+  <a href="#about">About</a>
+ </nav>
+</header>
+
+<main>
+ <div class="hero">
+  <div class="eyebrow">PERSONAL HOMELAB / TECHNOLOGY</div>
+  <h1>Building things.<br><span>Breaking limits.</span></h1>
+  <p>
+   Welcome to my corner of the internet.
+   A collection of self-hosted services, hardware experiments,
+   networking projects and everything in between.
+  </p>
+  <a class="button" href="#projects">Explore my projects →</a>
+ </div>
+
+ <section id="projects">
+  <div class="eyebrow">WHAT I'M WORKING ON</div>
+  <h2 class="section-title">Projects & Services</h2>
+  <p class="subtitle">A growing collection of things running behind the scenes.</p>
+  <div class="grid">
+   <article class="card">
+    <div class="icon">🖥️</div>
+    <div class="tag">VIRTUALIZATION</div>
+    <h3>Proxmox</h3>
+    <p>Virtual machines, containers and the foundation of my homelab infrastructure.</p>
+   </article>
+   <article class="card">
+    <div class="icon">🎮</div>
+    <div class="tag">GAME SERVER</div>
+    <h3>Minecraft</h3>
+    <p>A modded Minecraft server built for multiplayer adventures.</p>
+   </article>
+   <article class="card">
+    <div class="icon">☁️</div>
+    <div class="tag">SELF HOSTED</div>
+    <h3>Peergos</h3>
+    <p>Exploring private, decentralized file storage and personal cloud infrastructure.</p>
+   </article>
+   <article class="card">
+    <div class="icon">🍓</div>
+    <div class="tag">NETWORKING</div>
+    <h3>Raspberry Pi</h3>
+    <p>Pi-hole, DNS filtering, network utilities and remote management.</p>
+   </article>
+   <article class="card">
+    <div class="icon">🔗</div>
+    <div class="tag">REMOTE ACCESS</div>
+    <h3>Tailscale</h3>
+    <p>Secure connectivity between devices and services across my network.</p>
+   </article>
+   <article class="card">
+    <div class="icon">🌐</div>
+    <div class="tag">INFRASTRUCTURE</div>
+    <h3>Networking</h3>
+    <p>Building and maintaining a connected environment for all my projects.</p>
+   </article>
+  </div>
+ </section>
+
+ <section id="hardware">
+  <div class="eyebrow">UNDER THE HOOD</div>
+  <h2 class="section-title">Homelab Hardware</h2>
+  <p class="subtitle">The machines powering the experiments.</p>
+  <div class="grid">
+   <article class="card hardware">
+    <div class="tag">MAIN SERVER</div>
+    <h3>Lenovo ThinkStation P520</h3>
+    <p>64GB RAM · Xeon workstation · GTX 1070 · 10Gb networking</p>
+   </article>
+   <article class="card hardware">
+    <div class="tag">SECONDARY SERVER</div>
+    <h3>Dell PowerEdge R720</h3>
+    <p>Dual Xeon · ECC memory · GTX 1070 · Enterprise server hardware</p>
+   </article>
+   <article class="card hardware">
+    <div class="tag">NETWORK NODE</div>
+    <h3>Raspberry Pi Zero 2 W</h3>
+    <p>Pi-hole DNS · Tailscale · Network utilities</p>
+   </article>
+  </div>
+ </section>
+
+ <section id="about">
+  <div class="eyebrow">THE PERSON BEHIND THE MACHINES</div>
+  <h2 class="section-title">About DewanderingBeat</h2>
+  <p class="subtitle">
+   A personal technology playground focused on learning,
+   experimenting, self-hosting and building useful things.
+   This website will grow alongside the homelab.
+  </p>
+ </section>
+</main>
+
+<footer>
+ <span>© 2026 DewanderingBeat</span>
+ <span>Built with curiosity. Hosted on AWS.</span>
+</footer>
+</body>
+</html>
+
