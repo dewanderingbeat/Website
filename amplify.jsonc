@@ -1,9 +1,7 @@
-
 {
   "name": "website",
   "deploy": {
-    "build": "echo Ready",
-    "output_directory": "."
+    "build": "mkdir -p dist && cp index.html dist/index.html",
+    "output_directory": "dist"
   }
 }
-
