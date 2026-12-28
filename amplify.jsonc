@@ -1,0 +1,8 @@
+{
+  "name": "website",
+  "deploy": {
+    "install": "echo Skipping installation",
+    "build": "echo Static website ready",
+    "output_directory": "."
+  }
+}
