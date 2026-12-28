@@ -1,7 +1,7 @@
 {
   "name": "website",
   "deploy": {
-    "build": "pwd && ls -la && find . -maxdepth 3 -name index.html",
-    "output_directory": "."
+    "build": "mkdir -p dist && cp index.html dist/index.html",
+    "output_directory": "dist"
   }
 }
