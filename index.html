@@ -1,183 +1,329 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#090d14">
-<title>Dewanderingbeat | Homelab & Projects</title>
-<meta name="description" content="Welcome to Dewanderingbeat. A personal homelab, self-hosting and technology project portfolio.">
-<style>
-:root {
-  --bg:#090d14;
-  --panel:#111a27;
-  --border:#243247;
-  --green:#55e6a5;
-  --blue:#62aaff;
-  --muted:#91a1b5;
-  --white:#edf4fc;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;background:var(--bg);color:var(--white);
-  font-family:Inter,system-ui,-apple-system,sans-serif;
-}
-header{
-  padding:22px 7%;display:flex;justify-content:space-between;
-  align-items:center;border-bottom:1px solid var(--border);
-}
-.logo{font-size:21px;font-weight:800;letter-spacing:-1px}
-.logo span{color:var(--green)}
-nav{display:flex;gap:24px}
-nav a{color:var(--muted);text-decoration:none;font-size:14px}
-nav a:hover{color:var(--green)}
-.hero{
-  padding:110px 7% 100px;
-  background:radial-gradient(ellipse at 75% 35%,#17344a 0%,transparent 48%);
-}
-.eyebrow{color:var(--green);font-size:12px;letter-spacing:3px;font-weight:700}
-h1{font-size:clamp(42px,7vw,82px);line-height:1.05;letter-spacing:-4px;margin:22px 0}
-h1 span{color:var(--green)}
-.hero p{color:var(--muted);font-size:18px;max-width:590px;line-height:1.8}
-.button{
- display:inline-block;margin-top:20px;padding:13px 22px;
- background:var(--green);color:#07120e;border-radius:7px;
- font-weight:750;text-decoration:none;
-}
-section{padding:65px 7%}
-.section-title{font-size:30px;letter-spacing:-1px;margin-bottom:10px}
-.subtitle{color:var(--muted);margin-bottom:32px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
-.card{
- background:var(--panel);border:1px solid var(--border);
- padding:25px;border-radius:12px;transition:.2s;
-}
-.card:hover{border-color:var(--green);transform:translateY(-3px)}
-.card .icon{font-size:27px}
-.card h3{margin:17px 0 9px}
-.card p{color:var(--muted);font-size:14px;line-height:1.7}
-.tag{color:var(--green);font-size:11px;letter-spacing:1px;font-weight:700}
-.hardware{border-left:3px solid var(--green)}
-footer{
- padding:30px 7%;border-top:1px solid var(--border);
- color:var(--muted);font-size:13px;display:flex;
- justify-content:space-between;gap:15px;flex-wrap:wrap;
-}
-@media(max-width:600px){
- header{padding:18px 5%}
- nav{gap:12px}
- nav a{font-size:12px}
- .hero{padding:80px 6%}
- section{padding:50px 6%}
- h1{letter-spacing:-2px}
-}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17251f">
+  <meta name="description" content="A little corner of the internet — socials, cars, homelab projects, and whatever else is happening.">
+  <title>dewanderingbeat — a little corner of the internet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Patrick+Hand&family=Special+Elite&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --board: #1d3028;
+      --board-deep: #14221c;
+      --chalk: #f3f0df;
+      --chalk-muted: #c8d0c3;
+      --chalk-dim: #9eac9f;
+      --yellow: #f4e6a4;
+      --blue: #c8def0;
+      --pink: #f0cbd6;
+      --green: #c9e2c8;
+      --lavender: #d9d0ef;
+      --ink: #30352e;
+    }
+    * { box-sizing: border-box; }
+    html { min-height: 100%; background: var(--board-deep); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--chalk);
+      font-family: "Patrick Hand", "Comic Sans MS", cursive;
+      background:
+        radial-gradient(ellipse at 20% 10%, rgba(255,255,255,.055), transparent 38%),
+        radial-gradient(ellipse at 85% 85%, rgba(0,0,0,.22), transparent 42%),
+        repeating-linear-gradient(3deg, transparent 0 5px, rgba(255,255,255,.012) 6px, transparent 8px),
+        linear-gradient(135deg, #263b31, #17271f 70%);
+      overflow-x: hidden;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: .18;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+      z-index: 0;
+    }
+    a { color: inherit; }
+    button { font: inherit; }
+    .site-shell { width: min(100% - 32px, 1050px); margin: 0 auto; padding: 28px 0 24px; position: relative; z-index: 1; }
+    .topline { display:flex; justify-content:space-between; align-items:center; gap:12px; color:var(--chalk-dim); font-size:15px; letter-spacing:.06em; }
+    .topline .status { display:flex; align-items:center; gap:8px; }
+    .dot { width:8px; height:8px; border-radius:50%; background:#a9d6a5; box-shadow:0 0 10px #a9d6a5; }
+    .hero { text-align:center; padding: 30px 12px 22px; }
+    .eyebrow { font-family:"Special Elite",serif; text-transform:uppercase; letter-spacing:.15em; font-size:12px; color:#c7d2c5; }
+    h1 { margin:8px 0 0; font-family:"Caveat",cursive; font-weight:700; font-size:clamp(58px, 10vw, 100px); line-height:.95; letter-spacing:-.035em; text-shadow:0 2px 0 rgba(255,255,255,.12), 0 0 16px rgba(255,255,255,.08); }
+    .hero-sub { margin:12px auto 0; max-width:560px; color:#d8dfd3; font-size:clamp(17px,2.5vw,21px); }
+    .chalk-rule { width:min(420px,80%); height:9px; margin:23px auto 0; border-top:2px solid rgba(239,241,223,.72); border-radius:50%; transform:rotate(-.5deg); opacity:.8; }
+    .notebook { margin: 4px auto 0; position:relative; }
+    .page-tabs { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin: 0 auto 16px; }
+    .tab {
+      border:1px dashed rgba(240,242,223,.65); background:rgba(8,18,13,.18); color:var(--chalk);
+      border-radius:7px 7px 3px 3px; padding:8px 15px 7px; cursor:pointer; font-size:18px;
+      transition:transform .18s, background .18s, color .18s;
+    }
+    .tab:hover { transform:translateY(-3px) rotate(-1deg); background:rgba(255,255,255,.08); }
+    .tab[aria-selected="true"] { background:var(--chalk); color:#25352c; border-color:var(--chalk); transform:rotate(-1deg) translateY(-2px); box-shadow:2px 3px 0 rgba(0,0,0,.22); }
+    .book-frame {
+      position:relative; min-height:490px; padding:clamp(18px,4vw,36px);
+      border:1px solid rgba(241,242,222,.28); border-radius:8px 14px 10px 8px;
+      background:linear-gradient(100deg,rgba(0,0,0,.22),transparent 4%,rgba(255,255,255,.025) 4.3%,transparent 5%), rgba(12,22,17,.22);
+      box-shadow:0 18px 45px rgba(0,0,0,.28), inset 0 0 35px rgba(0,0,0,.12);
+      overflow:hidden;
+    }
+    .book-frame::before { content:""; position:absolute; left:12px; top:0; bottom:0; width:1px; background:rgba(255,255,255,.08); }
+    .page { display:none; animation:pageIn .42s ease both; }
+    .page.active { display:block; }
+    .page.turn-back { animation-name:pageBack; }
+    @keyframes pageIn { from {opacity:0; transform:translateX(28px) rotateY(-4deg)} to {opacity:1;transform:none} }
+    @keyframes pageBack { from {opacity:0;transform:translateX(-28px) rotateY(4deg)} to {opacity:1;transform:none} }
+    .page-heading { display:flex; justify-content:space-between; align-items:flex-end; gap:12px; margin-bottom:20px; }
+    .page-heading h2 { margin:0; font:600 clamp(32px,5vw,48px)/1 "Caveat",cursive; }
+    .page-heading p { margin:0; color:var(--chalk-dim); font-size:15px; text-align:right; }
+    .chalk-small { color:var(--chalk-muted); font-family:"Special Elite",serif; font-size:11px; letter-spacing:.08em; text-transform:uppercase; }
+    .notes-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:18px; align-items:start; }
+    .note {
+      position:relative; color:var(--ink); padding:20px 19px 18px; min-height:155px;
+      box-shadow:3px 7px 12px rgba(0,0,0,.22); transform:rotate(var(--tilt, -1deg));
+      transition:transform .2s, box-shadow .2s; border-radius:2px 2px 4px 2px;
+    }
+    .note:hover { transform:rotate(0) translateY(-4px); box-shadow:5px 12px 17px rgba(0,0,0,.27); }
+    .note::before { content:""; position:absolute; top:7px; left:50%; width:38px; height:10px; transform:translateX(-50%) rotate(-2deg); background:rgba(255,255,255,.36); box-shadow:0 1px 2px rgba(0,0,0,.1); }
+    .note h3 { margin:3px 0 9px; font:700 27px/1.05 "Caveat",cursive; }
+    .note p { margin:0; font-size:18px; line-height:1.25; }
+    .note small { display:block; margin-top:14px; font-size:13px; opacity:.72; }
+    .yellow { background:var(--yellow); } .blue { background:var(--blue); } .pink { background:var(--pink); } .green { background:var(--green); } .lavender { background:var(--lavender); }
+    .social-list { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:16px; max-width:760px; margin:0 auto; }
+    .social-card { text-decoration:none; min-height:116px; display:flex; align-items:center; gap:15px; padding:18px; transition:transform .2s; }
+    .social-card:hover { transform:translateY(-5px) rotate(0deg)!important; }
+    .social-icon { width:42px; height:42px; border:2px solid currentColor; border-radius:12px; display:grid; place-items:center; flex:0 0 auto; font:700 24px Arial,sans-serif; }
+    .social-card h3 { margin:0 0 3px; font:700 27px "Caveat",cursive; }
+    .social-card p { margin:0; font-size:16px; overflow-wrap:anywhere; }
+    .copy-card { cursor:pointer; text-align:left; width:100%; border:0; }
+    .copy-hint { font-size:12px!important; margin-top:5px!important; opacity:.65; }
+    .project-row { display:grid; grid-template-columns:130px 1fr; gap:16px; align-items:center; }
+    .project-stamp { min-height:100px; display:grid; place-items:center; font:700 23px "Caveat",cursive; border:2px dashed rgba(243,240,223,.72); color:var(--chalk); transform:rotate(-3deg); text-align:center; padding:10px; }
+    .project-copy h3 { margin:0 0 5px; font:600 29px "Caveat",cursive; }
+    .project-copy p { margin:0; color:#d4ddd2; font-size:18px; }
+    .divider { height:1px; margin:18px 0; background:linear-gradient(90deg,transparent,rgba(242,242,224,.45),transparent); }
+    .page-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:22px; color:var(--chalk-dim); }
+    .page-controls { display:flex; gap:10px; align-items:center; }
+    .arrow-btn { cursor:pointer; border:1px solid rgba(242,242,224,.55); background:transparent; color:var(--chalk); border-radius:50px; padding:8px 15px; font-size:16px; transition:background .2s,color .2s; }
+    .arrow-btn:hover { background:var(--chalk); color:var(--board); }
+    .arrow-btn:disabled { opacity:.25; cursor:not-allowed; }
+    .page-count { font:14px "Special Elite",serif; letter-spacing:.08em; }
+    .bottom-note { text-align:center; color:#9eac9f; font-size:14px; margin:22px 0 0; }
+    .chalk-doodle { position:absolute; color:rgba(244,244,224,.48); font:32px "Caveat",cursive; pointer-events:none; }
+    .doodle-one { right:3%; top:20px; transform:rotate(12deg); }
+    .doodle-two { left:2%; bottom:85px; transform:rotate(-12deg); }
+    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+    @media (max-width:650px) {
+      .site-shell { width:min(100% - 20px,1050px); padding-top:18px; }
+      .topline { font-size:12px; }
+      .hero { padding:25px 4px 18px; }
+      .notes-grid,.social-list { grid-template-columns:1fr; gap:14px; }
+      .book-frame { min-height:520px; padding:20px 16px; }
+      .page-heading { align-items:flex-start; flex-direction:column; }
+      .page-heading p { text-align:left; }
+      .project-row { grid-template-columns:95px 1fr; gap:12px; }
+      .project-stamp { min-height:88px; font-size:20px; }
+      .page-footer { align-items:flex-start; flex-direction:column; }
+      .page-controls { width:100%; justify-content:space-between; }
+      .doodle-one { right:5px; top:5px; font-size:24px; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      *,*::before,*::after { scroll-behavior:auto!important; animation-duration:.01ms!important; transition-duration:.01ms!important; }
+    }
+  </style>
 </head>
 <body>
-<header>
- <div class="logo">DEWANDERING<span>BEAT</span></div>
- <nav>
-  <a href="#projects">Projects</a>
-  <a href="#hardware">Hardware</a>
-  <a href="#about">About</a>
- </nav>
-</header>
+  <main class="site-shell">
+    <div class="topline">
+      <span>✳ THE INTERNET'S LITTLE CORNER ✳</span>
+      <span class="status"><span class="dot"></span> currently under construction</span>
+    </div>
 
-<main>
- <div class="hero">
-  <div class="eyebrow">PERSONAL HOMELAB / TECHNOLOGY</div>
-  <h1>Building things.<br><span>Breaking limits.</span></h1>
-  <p>
-   Welcome to my corner of the internet.
-   A collection of self-hosted services, hardware experiments,
-   networking projects and everything in between.
-  </p>
-  <a class="button" href="#projects">Explore my projects →</a>
- </div>
+    <header class="hero">
+      <div class="eyebrow">welcome to my little corner</div>
+      <h1>dewanderingbeat</h1>
+      <p class="hero-sub">Building things, breaking things, and figuring it out along the way.</p>
+      <div class="chalk-rule"></div>
+    </header>
 
- <section id="projects">
-  <div class="eyebrow">WHAT I'M WORKING ON</div>
-  <h2 class="section-title">Projects & Services</h2>
-  <p class="subtitle">A growing collection of things running behind the scenes.</p>
-  <div class="grid">
-   <article class="card">
-    <div class="icon">🖥️</div>
-    <div class="tag">VIRTUALIZATION</div>
-    <h3>Proxmox</h3>
-    <p>Virtual machines, containers and the foundation of my homelab infrastructure.</p>
-   </article>
-   <article class="card">
-    <div class="icon">🎮</div>
-    <div class="tag">GAME SERVER</div>
-    <h3>Minecraft</h3>
-    <p>A modded Minecraft server built for multiplayer adventures.</p>
-   </article>
-   <article class="card">
-    <div class="icon">☁️</div>
-    <div class="tag">SELF HOSTED</div>
-    <h3>Peergos</h3>
-    <p>Exploring private, decentralized file storage and personal cloud infrastructure.</p>
-   </article>
-   <article class="card">
-    <div class="icon">🍓</div>
-    <div class="tag">NETWORKING</div>
-    <h3>Raspberry Pi</h3>
-    <p>Pi-hole, DNS filtering, network utilities and remote management.</p>
-   </article>
-   <article class="card">
-    <div class="icon">🔗</div>
-    <div class="tag">REMOTE ACCESS</div>
-    <h3>Tailscale</h3>
-    <p>Secure connectivity between devices and services across my network.</p>
-   </article>
-   <article class="card">
-    <div class="icon">🌐</div>
-    <div class="tag">INFRASTRUCTURE</div>
-    <h3>Networking</h3>
-    <p>Building and maintaining a connected environment for all my projects.</p>
-   </article>
-  </div>
- </section>
+    <section class="notebook" aria-label="Personal notebook">
+      <div class="page-tabs" role="tablist" aria-label="Notebook pages">
+        <button class="tab" role="tab" aria-selected="true" data-page="0">✳ links</button>
+        <button class="tab" role="tab" aria-selected="false" data-page="1">garage</button>
+        <button class="tab" role="tab" aria-selected="false" data-page="2">workshop</button>
+        <button class="tab" role="tab" aria-selected="false" data-page="3">misc.</button>
+      </div>
 
- <section id="hardware">
-  <div class="eyebrow">UNDER THE HOOD</div>
-  <h2 class="section-title">Homelab Hardware</h2>
-  <p class="subtitle">The machines powering the experiments.</p>
-  <div class="grid">
-   <article class="card hardware">
-    <div class="tag">MAIN SERVER</div>
-    <h3>Lenovo ThinkStation P520</h3>
-    <p>64GB RAM · Xeon workstation · GTX 1070 · 10Gb networking</p>
-   </article>
-   <article class="card hardware">
-    <div class="tag">SECONDARY SERVER</div>
-    <h3>Dell PowerEdge R720</h3>
-    <p>Dual Xeon · ECC memory · GTX 1070 · Enterprise server hardware</p>
-   </article>
-   <article class="card hardware">
-    <div class="tag">NETWORK NODE</div>
-    <h3>Raspberry Pi Zero 2 W</h3>
-    <p>Pi-hole DNS · Tailscale · Network utilities</p>
-   </article>
-  </div>
- </section>
+      <div class="book-frame" id="book">
+        <span class="chalk-doodle doodle-one">✧ ✎</span>
+        <span class="chalk-doodle doodle-two">~ keep wandering ~</span>
 
- <section id="about">
-  <div class="eyebrow">THE PERSON BEHIND THE MACHINES</div>
-  <h2 class="section-title">About Dewanderingbeat</h2>
-  <p class="subtitle">
-   A personal technology playground focused on learning,
-   experimenting, self-hosting and building useful things.
-   This website will grow alongside the homelab.
-  </p>
- </section>
-</main>
+        <!-- PAGE 1: SOCIAL LINKS -->
+        <section class="page active" data-page-panel="0" role="tabpanel">
+          <div class="page-heading">
+            <div><div class="chalk-small">page 01 / find me elsewhere</div><h2>the important links</h2></div>
+            <p>Stay a while. Have a look around.</p>
+          </div>
+          <div class="social-list">
+            <a class="note yellow social-card" style="--tilt:-1.5deg" href="https://www.instagram.com/dewanderingbeat.vhs/" target="_blank" rel="noopener noreferrer">
+              <span class="social-icon" aria-hidden="true">◎</span>
+              <span><h3>Instagram</h3><p>@dewanderingbeat.vhs</p></span>
+            </a>
+            <button class="note blue social-card copy-card" style="--tilt:1.2deg" type="button" id="discordCopy" aria-label="Copy Discord username">
+              <span class="social-icon" aria-hidden="true">◉</span>
+              <span><h3>Discord</h3><p>dewanderingbeat</p><p class="copy-hint" id="copyHint">tap to copy username</p></span>
+            </button>
+            <a class="note pink social-card" style="--tilt:-.8deg" href="https://discord.gg/kpNtqDgavR" target="_blank" rel="noopener noreferrer">
+              <span class="social-icon" aria-hidden="true">↗</span>
+              <span><h3>3G Prelude Discord</h3><p>Join the 3rd-gen Prelude community</p></span>
+            </a>
+          </div>
+          <div class="notes-grid" style="margin-top:20px">
+            <article class="note green" style="--tilt:1deg">
+              <h3>What's this place?</h3>
+              <p>A little collection of the things I'm into, tinkering with, driving, or thinking about.</p>
+            </article>
+            <article class="note pink" style="--tilt:-1deg">
+              <h3>Take a look around</h3>
+              <p>Flip through the pages. There's always something new finding its way onto the board.</p>
+            </article>
+          </div>
+        </section>
 
-<footer>
- <span>© 2026 Dewanderingbeat</span>
- <span>Built with curiosity. Hosted on AWS.</span>
-</footer>
+        <!-- PAGE 2: CARS -->
+        <section class="page" data-page-panel="1" role="tabpanel" aria-hidden="true">
+          <div class="page-heading">
+            <div><div class="chalk-small">page 02 / things with wheels</div><h2>the garage</h2></div>
+            <p>A couple of ongoing stories.</p>
+          </div>
+          <div class="notes-grid">
+            <article class="note yellow" style="--tilt:-1.2deg">
+              <h3>2007 Toyota Tundra</h3>
+              <p>4.7L 2UZ-FE · Double Cab · 2WD</p>
+              <small>Current chapter: getting it back where it belongs.</small>
+            </article>
+            <article class="note blue" style="--tilt:1.3deg">
+              <h3>2015 Honda CR-Z</h3>
+              <p>Lowered, small, and always ready for another little project.</p>
+              <small>Current chapter: keeping it on the road.</small>
+            </article>
+            <article class="note lavender" style="--tilt:1deg">
+              <h3>1991 Honda Prelude</h3>
+              <p>One of two third-generation Preludes in the garage.</p>
+              <small>One is still waiting for its J-swap.</small>
+            </article>
+            <article class="note green" style="--tilt:-.8deg">
+              <h3>Another 1991 Prelude</h3>
+              <p>Yep, two of them. Because apparently one wasn't enough.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- PAGE 3: HOMELABBING -->
+        <section class="page" data-page-panel="2" role="tabpanel" aria-hidden="true">
+          <div class="page-heading">
+            <div><div class="chalk-small">page 03 / behind the screens</div><h2>homelabbing</h2></div>
+            <p>Building, hosting, and tinkering.</p>
+          </div>
+          <article class="note green" style="--tilt:-.6deg; max-width:720px; margin:10px auto 18px; min-height:110px">
+            <h3>homelabbing</h3>
+            <p>A little corner for servers, self-hosted projects, networking, and learning by breaking things (then fixing them).</p>
+          </article>
+          <p class="chalk-small" style="text-align:center; line-height:1.9; max-width:760px; margin:0 auto">
+            equipment &amp; toys: ThinkStation P520 · Dell PowerEdge R720 · Raspberry Pi Zero 2 W · gaming PC (Ryzen 7 9800X3D / RTX 5070) · Proxmox · Tailscale · Pi-hole · Minecraft · Peergos
+          </p>
+        </section>
+
+        <!-- PAGE 4: MISC -->
+        <section class="page" data-page-panel="3" role="tabpanel" aria-hidden="true">
+          <div class="page-heading">
+            <div><div class="chalk-small">page 04 / odds and ends</div><h2>the miscellaneous page</h2></div>
+            <p>Room for whatever comes next.</p>
+          </div>
+          <div class="notes-grid">
+            <article class="note yellow" style="--tilt:1.4deg"><h3>Currently into</h3><p>Building, fixing, gaming, learning, and finding new projects to get carried away with.</p></article>
+            <article class="note green" style="--tilt:-1deg"><h3>Random thought</h3><p>This page is for the stuff that doesn't fit anywhere else. Expect it to change.</p></article>
+            <article class="note blue" style="--tilt:-1.2deg"><h3>More to come</h3><p>Photos, little updates, new builds, road trips, and whatever else is worth pinning up.</p></article>
+            <article class="note lavender" style="--tilt:1deg"><h3>Leave it better</h3><p>Make things. Learn things. Keep wandering.</p></article>
+          </div>
+        </section>
+      </div>
+
+      <div class="page-footer">
+        <span class="page-count" id="pageCount">PAGE 01 / 04</span>
+        <div class="page-controls">
+          <button class="arrow-btn" id="prevPage" type="button" disabled>← previous</button>
+          <span class="chalk-small" id="pageLabel">links</span>
+          <button class="arrow-btn" id="nextPage" type="button">next page →</button>
+        </div>
+      </div>
+    </section>
+    <p class="bottom-note">made on the internet, with a little chalk dust. ✳</p>
+  </main>
+
+  <script>
+    (() => {
+      const tabs = [...document.querySelectorAll('.tab')];
+      const pages = [...document.querySelectorAll('[data-page-panel]')];
+      const labels = ['links', 'garage', 'homelabbing', 'misc.'];
+      const pageCount = document.getElementById('pageCount');
+      const pageLabel = document.getElementById('pageLabel');
+      const prev = document.getElementById('prevPage');
+      const next = document.getElementById('nextPage');
+      const book = document.getElementById('book');
+      let current = 0;
+
+      function showPage(index, direction = 1) {
+        current = Math.max(0, Math.min(pages.length - 1, index));
+        pages.forEach((page, i) => {
+          page.classList.toggle('active', i === current);
+          page.classList.toggle('turn-back', direction < 0 && i === current);
+          page.setAttribute('aria-hidden', i === current ? 'false' : 'true');
+        });
+        tabs.forEach((tab, i) => {
+          tab.setAttribute('aria-selected', i === current ? 'true' : 'false');
+          tab.setAttribute('tabindex', i === current ? '0' : '-1');
+        });
+        pageCount.textContent = `PAGE 0${current + 1} / 0${pages.length}`;
+        pageLabel.textContent = labels[current];
+        prev.disabled = current === 0;
+        next.disabled = current === pages.length - 1;
+      }
+      tabs.forEach((tab, i) => tab.addEventListener('click', () => showPage(i, i >= current ? 1 : -1)));
+      prev.addEventListener('click', () => showPage(current - 1, -1));
+      next.addEventListener('click', () => showPage(current + 1, 1));
+
+      tabs.forEach((tab, i) => tab.addEventListener('keydown', event => {
+        if (event.key === 'ArrowRight') { event.preventDefault(); const n = Math.min(tabs.length - 1, i + 1); tabs[n].focus(); showPage(n, 1); }
+        if (event.key === 'ArrowLeft') { event.preventDefault(); const n = Math.max(0, i - 1); tabs[n].focus(); showPage(n, -1); }
+      }));
+
+      let touchStartX = 0;
+      book.addEventListener('touchstart', event => { touchStartX = event.changedTouches[0].screenX; }, {passive:true});
+      book.addEventListener('touchend', event => {
+        const delta = event.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(delta) > 65) showPage(current + (delta < 0 ? 1 : -1), delta < 0 ? 1 : -1);
+      }, {passive:true});
+
+      const discordButton = document.getElementById('discordCopy');
+      const copyHint = document.getElementById('copyHint');
+      discordButton.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText('Dewanderingbeat');
+          copyHint.textContent = 'copied! see you on Discord';
+        } catch {
+          copyHint.textContent = 'Discord: Dewanderingbeat';
+        }
+      });
+      showPage(0);
+    })();
+  </script>
 </body>
 </html>
-
